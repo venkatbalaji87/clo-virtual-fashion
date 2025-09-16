@@ -1,0 +1,66 @@
+:root{
+  --gap: 16px;
+}
+*{box-sizing:border-box}
+body{font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; padding:0; background:#f6f7fb; color:#111}
+.app{max-width:1200px;margin:24px auto;padding:16px}
+.header{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.controls{display:flex;gap:12px;flex-wrap:wrap}
+.search{flex:1;min-width:220px}
+.filter-bar{display:flex;gap:8px;align-items:center;flex-wrap: wrap;}
+.btn{padding:8px 12px;border-radius:6px;border:1px solid rgba(0,0,0,0.08);background:#fff;cursor:pointer}
+.btn-primary{background:#0f62fe;color:white;border:none}
+.grid{display:grid;gap:var(--gap)}
+.card{background:#fff;border-radius:8px;padding:10px;box-shadow:0 1px 4px rgba(16,24,40,0.04);}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:6px}
+.title{font-weight:600;margin-top:8px}
+.meta{color:#555;font-size:14px}
+.price{font-weight:700;margin-top:6px}
+
+/* responsive columns */
+@media (min-width:1200px){ .grid{grid-template-columns: repeat(4,1fr);} }
+@media (max-width:1199px){ .grid{grid-template-columns: repeat(3,1fr);} }
+@media (max-width:767px){ 
+  .grid{grid-template-columns: repeat(2,1fr);} 
+  .controls-row{
+    display:flex;gap:10px;align-items:center; flex-direction: column; width: 100%;
+    .btn{
+      width: 100%;
+      option{
+        width: fit-content;
+      }
+    }
+    .slider-root {
+      width: 100%;
+    }
+
+  }
+  .filter-bar{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    .btn{width: 100%;}
+  }
+}
+@media (max-width:479px){ 
+  .grid{grid-template-columns: repeat(1,1fr);} 
+  .filter-bar {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .filter-bar .btn {
+    width: 100%;   /* reset button takes full width */
+  }
+}
+
+/* small helper */
+.controls-row{display:flex;gap:10px;align-items:center}
+.checkbox{display:flex;gap:6px;align-items:center}
+.slider-root{width:260px;padding:8px}
+.skeleton{background:linear-gradient(90deg,#f0f0f0 25%, #e8e8e8 37%, #f0f0f0 63%); background-size:400% 100%; animation: shine 1.2s linear infinite; height:220px;border-radius:8px}
+@keyframes shine{0%{background-position:200% 0}100%{background-position:-200% 0}}
